@@ -1,0 +1,26 @@
+
+services:
+  redis:
+    image: redis:7-alpine
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      REDIS_HOST: redis
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+
+  ui:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+    environment:
+      API_URL: http://api:8081
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
